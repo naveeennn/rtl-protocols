@@ -1,0 +1,123 @@
+Simulation results - Vivado 2025.2 xsim (behavioral)
+Command: sim\run_sim.bat
+
+================= tb_fifo =================
+========== TEST 1 : WRITE ==========
+PASS : FIFO FULL
+========== TEST 2 : READ ==========
+PASS : Expected=0 Received=0
+PASS : Expected=1 Received=1
+PASS : Expected=2 Received=2
+PASS : Expected=3 Received=3
+PASS : Expected=4 Received=4
+PASS : Expected=5 Received=5
+PASS : Expected=6 Received=6
+PASS : Expected=7 Received=7
+PASS : FIFO EMPTY
+========== TEST 3 : WR + RD ==========
+PASS : DIN=b0  DOUT=a0 (expected a0)  FULL=0 EMPTY=0
+PASS : DIN=b1  DOUT=a1 (expected a1)  FULL=0 EMPTY=0
+PASS : DIN=b2  DOUT=a2 (expected a2)  FULL=0 EMPTY=0
+PASS : DIN=b3  DOUT=a3 (expected a3)  FULL=0 EMPTY=0
+PASS : DIN=b4  DOUT=b0 (expected b0)  FULL=0 EMPTY=0
+PASS : DIN=b5  DOUT=b1 (expected b1)  FULL=0 EMPTY=0
+========== TEST 4 : RESET ==========
+PASS : RESET OK
+========== TEST 5 : OVERFLOW ==========
+PASS : OVERFLOW BLOCKED
+========== TEST 6 : UNDERFLOW ==========
+PASS : UNDERFLOW HANDLED
+*** FIFO: ALL TESTS PASSED ***
+================= tb_spi_loopback =================
+PASS: sent 0x3c, read back 0x3c
+PASS: sent 0x5a, read back 0x5a
+PASS: sent 0xf0, read back 0xf0
+PASS: sent 0x81, read back 0x81
+PASS: sent 0x00, read back 0x00
+PASS: sent 0xff, read back 0xff
+PASS: sent 0x66, read back 0x66
+PASS: sent 0x24, read back 0x24
+PASS: sent 0x81, read back 0x81
+PASS: sent 0x09, read back 0x09
+PASS: sent 0x63, read back 0x63
+PASS: sent 0x0d, read back 0x0d
+PASS: sent 0x8d, read back 0x8d
+PASS: sent 0x65, read back 0x65
+PASS: sent 0x12, read back 0x12
+PASS: sent 0x01, read back 0x01
+PASS: sent 0x0d, read back 0x0d
+PASS: sent 0x76, read back 0x76
+PASS: sent 0x3d, read back 0x3d
+PASS: sent 0xed, read back 0xed
+PASS: sent 0x8c, read back 0x8c
+PASS: sent 0xf9, read back 0xf9
+PASS: sent 0xc6, read back 0xc6
+*** SPI LOOPBACK: ALL 23 TRANSFERS PASSED ***
+================= tb_spi_slave =================
+---------------------------------------------------
+t=1250000  MISO expected=a5  captured=a5  ->       OK
+t=1250000  RX   expected=3c  rx_data =3c  ->       OK
+---------------------------------------------------
+t=2350000  MISO expected=5a  captured=5a  ->       OK
+t=2350000  RX   expected=f0  rx_data =f0  ->       OK
+---------------------------------------------------
+t=3450000  MISO expected=ff  captured=ff  ->       OK
+t=3450000  RX   expected=00  rx_data =00  ->       OK
+---------------------------------------------------
+t=4550000  MISO expected=00  captured=00  ->       OK
+t=4550000  RX   expected=ff  rx_data =ff  ->       OK
+=====================================================
+*** SPI SLAVE: ALL CHECKS PASSED (4 transfers) ***
+================= tb_spi_system =================
+PASS: master a5 -> slave a5 | slave 3c -> master 3c
+PASS: master 00 -> slave 00 | slave ff -> master ff
+PASS: master ff -> slave ff | slave 00 -> master 00
+PASS: master 81 -> slave 81 | slave 5a -> master 5a
+PASS: master 01 -> slave 01 | slave 80 -> master 80
+PASS: master 24 -> slave 24 | slave 81 -> master 81
+PASS: master 09 -> slave 09 | slave 63 -> master 63
+PASS: master 0d -> slave 0d | slave 8d -> master 8d
+PASS: master 65 -> slave 65 | slave 12 -> master 12
+PASS: master 01 -> slave 01 | slave 0d -> master 0d
+PASS: master 76 -> slave 76 | slave 3d -> master 3d
+PASS: master ed -> slave ed | slave 8c -> master 8c
+PASS: master f9 -> slave f9 | slave c6 -> master c6
+PASS: master c5 -> slave c5 | slave aa -> master aa
+PASS: master e5 -> slave e5 | slave 77 -> master 77
+PASS: master 12 -> slave 12 | slave 8f -> master 8f
+PASS: master f2 -> slave f2 | slave ce -> master ce
+PASS: master e8 -> slave e8 | slave c5 -> master c5
+PASS: master 5c -> slave 5c | slave bd -> master bd
+PASS: master 2d -> slave 2d | slave 65 -> master 65
+PASS: master 63 -> slave 63 | slave 0a -> master 0a
+PASS: master 80 -> slave 80 | slave 20 -> master 20
+PASS: master aa -> slave aa | slave 9d -> master 9d
+PASS: master 96 -> slave 96 | slave 13 -> master 13
+PASS: master 0d -> slave 0d | slave 53 -> master 53
+*** SPI SYSTEM: ALL 25 EXCHANGES PASSED ***
+================= tb_uart =================
+===== 1. TX bit timing (0x55, 434 clocks per bit) =====
+PASS: bit 0 width = 8680 ns (expected 8680)
+PASS: bit 1 width = 8680 ns (expected 8680)
+PASS: bit 2 width = 8680 ns (expected 8680)
+PASS: bit 3 width = 8680 ns (expected 8680)
+PASS: bit 4 width = 8680 ns (expected 8680)
+PASS: bit 5 width = 8680 ns (expected 8680)
+PASS: bit 6 width = 8680 ns (expected 8680)
+PASS: bit 7 width = 8680 ns (expected 8680)
+PASS: bit 8 width = 8680 ns (expected 8680)
+PASS: bit 9 width = 8680 ns (expected 8680)
+===== 2. Loopback TX -> RX =====
+PASS: received 32 of 32 bytes
+PASS: all 32 bytes match in order (0 mismatches)
+PASS: no frame error during loopback
+===== 3. RX with baud-rate error =====
+PASS: bit time x0.98: received 2 bytes '{165,60}
+PASS: bit time x1.02: received 2 bytes '{165,60}
+===== 4. Glitch rejection =====
+PASS: quarter-bit glitch ignored, receiver back in IDLE
+PASS: next real frame still received
+===== 5. Frame error =====
+PASS: bad stop bit: frame_error set, byte rejected
+PASS: next good frame clears frame_error
+*** UART: ALL 19 CHECKS PASSED ***
